@@ -34,7 +34,7 @@ de versiones, el estándar PEP 8 y la evaluación del rendimiento computacional.
 | Integrante | Rol |
 |---|---|
 | Armando Trout Garcia | Líder de Integración |
-| Por asignar | Auditor PEP 8 |
+| Jordan Rada Cardona | Auditor PEP 8 |
 | Por asignar | Redactor Técnico |
 | Por asignar | Revisor de Calidad |
 
