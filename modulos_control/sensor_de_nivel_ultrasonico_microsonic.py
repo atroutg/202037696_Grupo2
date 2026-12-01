@@ -33,4 +33,4 @@ while monitoreo and ciclo < max_ciclos:
         nivel -= 4  
 # MENSAJE DE FIN DE SIMULACIÓN 
     if ciclo >= max_ciclos: 
-        print(">>> Simulacion finalizada por límite de ciclos de seguridad <<<") 
+        print(">>> Simulacion finalizada por límite de ciclos de seguridad <<<")  
