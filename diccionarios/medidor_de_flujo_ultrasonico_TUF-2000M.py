@@ -1,3 +1,4 @@
+# Autor: Jordan Rada
 modbus_tuf = {
     "0x01": {
         "name": "Caudal Instantáneo",
