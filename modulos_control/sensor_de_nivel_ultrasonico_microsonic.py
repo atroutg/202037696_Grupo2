@@ -1,3 +1,4 @@
+# Autor: Jordan Rada
 # Se inicializan variables para la simulación
 monitoreo = True
 # Bandera de control del bucle
