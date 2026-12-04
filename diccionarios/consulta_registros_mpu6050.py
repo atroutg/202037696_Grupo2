@@ -1,49 +1,45 @@
 # Diccionario anidado corregido del MPU6050
 # Autor: Armando Trout Garcia
 
-registro_mpu = {
+REGISTRO_MPU = {
     "0x3B": {
         "register_name": "ACCEL_XOUT_H",
         "bit_mask": 0xFF,
-        "sampling_rate": 1000
+        "sampling_rate": 1000,
     },
     "0x3D": {
         "register_name": "ACCEL_YOUT_H",
         "bit_mask": 0xFF,
-        "sampling_rate": 1000
+        "sampling_rate": 1000,
     },
     "0x6B": {
         "register_name": "PWR_MGMT_1",
         "bit_mask": 0x40,
-        "sampling_rate": 100
-    }
+        "sampling_rate": 100,
+    },
 }
 
-max_intentos = 3
+MAX_INTENTOS = 3
 intento = 0
 encontrado = False
 
 print("Bienvenido al sistema de consulta de registros del MPU6050.")
 
 # Se permite un máximo de 3 intentos para realizar la consulta.
-while intento < max_intentos and not encontrado:
-
+while intento < MAX_INTENTOS and not encontrado:
     consulta = input(
         "Ingrese una dirección hexadecimal o nombre de registro: "
     ).strip()
 
-    # Consulta directa por dirección hexadecimal
-    datos = registro_mpu.get(consulta)
-    # Si se encuentra por dirección, se guarda la dirección encontrada
+    # Consulta directa por dirección hexadecimal.
+    datos = REGISTRO_MPU.get(consulta)
     direccion_encontrada = consulta if datos is not None else None
 
-    # Si no se encuentra por dirección, se busca por nombre
+    # Si no se encuentra por dirección, se busca por nombre.
     if datos is None:
-        # Se recorre el diccionario para buscar por nombre de registro 
-        for direccion, especificaciones in registro_mpu.items():
-
+        for direccion, especificaciones in REGISTRO_MPU.items():
             nombre_registro = especificaciones.get("register_name")
-            # Se compara el nombre de registro en mayúsculas con la consulta en mayúsculas
+            # Compara el nombre del registro con la consulta en mayúsculas.
             if nombre_registro == consulta.upper():
                 datos = especificaciones
                 direccion_encontrada = direccion
@@ -60,7 +56,7 @@ while intento < max_intentos and not encontrado:
         intento += 1
         print(
             f"Registro no encontrado. "
-            f"Intento {intento} de {max_intentos}."
+            f"Intento {intento} de {MAX_INTENTOS}."
         )
 
 if not encontrado:
