@@ -1,5 +1,6 @@
 """
 Sistema de Automatización Industrial.
+
 Lenguajes Interpretados - UNAD.
 Grupo 202037696_2.
 Autor: Armando Guillermo Trout Garcia.
@@ -31,15 +32,14 @@ def mostrar_menu():
     print("=" * 60)
     print("1. Control de temperatura en autoclave - MAX31855")
     print("2. Consulta de registros de memoria - MPU6050")
-    print("3. sensor_de_nivel_ultrasonico_microsonic")
-    print("4. Medidor_de_flujo_ultrasonico_TUF-2000M")
+    print("3. Sensor de nivel ultrasónico - Microsonic")
+    print("4. Medidor de flujo ultrasónico - TUF-2000M")
     print("0. Salir del sistema")
     print("=" * 60)
 
 
 def main():
     """Gestiona la ejecución del programa principal."""
-
     while True:
         mostrar_menu()
         opcion = input("Seleccione una opción: ").strip()
@@ -63,7 +63,6 @@ def main():
         elif opcion == "0":
             print("\nSistema finalizado correctamente.")
             break
-
         else:
             print("\nOpción no válida. Intente nuevamente.")
 
