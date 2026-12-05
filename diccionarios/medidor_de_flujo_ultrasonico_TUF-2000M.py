@@ -1,5 +1,5 @@
 # Autor: Jordan Rada
-modbus_tuf = {
+MODBUS_TUF = {
     "0x01": {
         "name": "Caudal Instantáneo",
         "unit": "m3/h",
@@ -21,11 +21,13 @@ modbus_tuf = {
 }
 
 
-def buscar_registro(consulta: str, registros: dict) -> tuple[str | None, dict | None]:
-    """Busca un registro por dirección hexadecimal o por nombre usando .get()."""
+def buscar_registro(
+    consulta: str, registros: dict
+) -> tuple[str | None, dict | None]:
+    """Busca un registro por dirección hexadecimal o por nombre."""
     clave_limpia = consulta.strip()
 
-    # Búsqueda directa por dirección hexadecimal (normalizando mayúsculas en '0xFF')
+    # Búsqueda directa por dirección hexadecimal ('0xff' -> '0xFF')
     if clave_limpia.lower().startswith("0x"):
         hex_normalizado = "0x" + clave_limpia[2:].upper()
         datos = registros.get(hex_normalizado)
@@ -54,35 +56,51 @@ def mostrar_especificaciones(direccion: str, datos: dict) -> None:
 
 
 def main() -> None:
-    max_consultas = 10  # Control numérico de seguridad para acotar el ciclo
+    max_consultas = 10  # Límite de seguridad para acotar el ciclo
     consultas_realizadas = 0
 
     print("=== Consulta Segura de Registros Modbus - TUF-2000M ===")
-    print("Registros disponibles: 0x01 (Caudal Instantáneo), 0x03 (Velocidad del Fluido), 0x09 (Totalizador Positivo)")
+    print(
+        "Registros disponibles: 0x01 (Caudal Instantáneo), "
+        "0x03 (Velocidad del Fluido), 0x09 (Totalizador Positivo)"
+    )
     print("Escribe 'salir' para terminar.\n")
 
     while consultas_realizadas < max_consultas:
         restantes = max_consultas - consultas_realizadas
-        entrada = input(f"[{consultas_realizadas + 1}/{max_consultas}] Ingrese dirección hex o nombre de registro: ").strip()
+        entrada = input(
+            f"[{consultas_realizadas + 1}/{max_consultas}] "
+            "Ingrese dirección hex o nombre de registro: "
+        ).strip()
 
         if entrada.lower() in {"salir", "exit", "q"}:
             print("Consulta finalizada por el usuario.")
             break
 
         if not entrada:
-            print("Entrada vacía. Por favor ingrese una dirección o nombre válido.\n")
+            print(
+                "Entrada vacía. Por favor ingrese una dirección "
+                "o nombre válido.\n"
+            )
             continue
 
         consultas_realizadas += 1
-        direccion, datos = buscar_registro(entrada, modbus_tuf)
+        direccion, datos = buscar_registro(entrada, MODBUS_TUF)
 
         if datos is not None and direccion is not None:
             mostrar_especificaciones(direccion, datos)
         else:
             print(f"No se encontró ningún registro para '{entrada}'.")
-            print(f"Consultas restantes antes del límite de seguridad: {restantes - 1}\n")
+            print(
+                "Consultas restantes antes del límite de seguridad: "
+                f"{restantes - 1}\n"
+            )
     else:
-        print(f"\nSe alcanzó el límite numérico de seguridad ({max_consultas} consultas). Reinicie el programa para continuar.")
+        print(
+            "\nSe alcanzó el límite numérico de seguridad "
+            f"({max_consultas} consultas). "
+            "Reinicie el programa para continuar."
+        )
 
 
 if __name__ == "__main__":

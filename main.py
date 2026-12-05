@@ -34,6 +34,9 @@ def mostrar_menu():
     print("2. Consulta de registros de memoria - MPU6050")
     print("3. Sensor de nivel ultrasónico - Microsonic")
     print("4. Medidor de flujo ultrasónico - TUF-2000M")
+    print("5. Control de flujo en destiladora de bioetanol")
+    print("6. Alertas por sobrecorriente en subestación (CPU)")
+    print("7. Consulta de registros del sensor BME680 - I2C")
     print("0. Salir del sistema")
     print("=" * 60)
 
@@ -58,7 +61,19 @@ def main():
             )
         elif opcion == "4":
             ejecutar_modulo(
-                "diccionarios/Medidor_de_flujo_ultrasonico_TUF-2000M.py"
+                "diccionarios/medidor_de_flujo_ultrasonico_TUF-2000M.py"
+            )
+        elif opcion == "5":
+            ejecutar_modulo(
+                "modulos_control/control_flujo_bioetanol.py"
+            )
+        elif opcion == "6":
+            ejecutar_modulo(
+                "optimizacion/alertas_sobrecorriente.py"
+            )
+        elif opcion == "7":
+            ejecutar_modulo(
+                "diccionarios/consulta_registros_bme680.py"
             )
         elif opcion == "0":
             print("\nSistema finalizado correctamente.")
