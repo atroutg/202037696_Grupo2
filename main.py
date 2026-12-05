@@ -58,7 +58,7 @@ def main():
             )
         elif opcion == "4":
             ejecutar_modulo(
-                "diccionarios/Medidor_de_flujo_ultrasonico_TUF-2000M.py"
+                "diccionarios/medidor_de_flujo_ultrasonico_TUF-2000M.py"
             )
         elif opcion == "0":
             print("\nSistema finalizado correctamente.")
